@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第13分科会 全貌把握サマリー</title>
+<style>
+  :root { --navy: #1e3a5f; --blue: #2d6a9f; --am: #FEF3C7; --am-border: #D97706; --pm: #D1FAE5; --pm-border: #059669; --fd: #FCE7F3; --fd-border: #DB2777; --brk: #F3F4F6; --brk-border: #9CA3AF; --neu: #EFF6FF; --neu-border: #60A5FA; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; background: #f8f9fa; color: #1F2937; line-height: 1.6; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 16px 12px; }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 24px; padding: 20px 16px; background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); border-radius: 16px; color: #fff; }
+  .header-date { font-size: 13px; opacity: 0.8; letter-spacing: 2px; margin-bottom: 4px; }
+  .header-title { font-size: 24px; font-weight: 800; margin-bottom: 2px; }
+  .header-theme { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .header-sub { font-size: 13px; opacity: 0.85; }
+  .header-badge { margin-top: 12px; display: inline-block; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 5px 16px; font-size: 12px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 2px; }
+  .tab-btn { flex: 1 0 auto; padding: 8px 14px; border: none; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 500; white-space: nowrap; background: #e5e7eb; color: #374151; transition: all 0.2s; font-family: inherit; }
+  .tab-btn.active { font-weight: 700; background: var(--navy); color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Section titles */
+  .sec-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+
+  /* Concept grid */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .concept-card { border-radius: 12px; padding: 14px 12px; }
+  .concept-card.am { background: var(--am); border-left: 4px solid var(--am-border); }
+  .concept-card.pm { background: var(--pm); border-left: 4px solid var(--pm-border); }
+  .concept-label { font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+  .concept-card.am .concept-label { color: #92400E; }
+  .concept-card.pm .concept-label { color: #065F46; }
+  .concept-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .concept-card.am .concept-title { color: #78350F; }
+  .concept-card.pm .concept-title { color: #064E3B; }
+  .concept-item { font-size: 12px; color: #374151; line-height: 1.5; }
+  .concept-core { text-align: center; font-size: 13px; color: #6B4423; font-weight: 600; margin-bottom: 20px; padding: 8px 12px; background: #FDF6EC; border-radius: 8px; border: 1px dashed #D4A574; }
+
+  /* Roles grid */
+  .roles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .role-card { border-radius: 10px; padding: 10px 12px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .role-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .role-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .role-name { font-size: 14px; font-weight: 700; }
+  .role-label { font-size: 11px; font-weight: 600; margin-left: auto; }
+  .role-task { font-size: 11px; color: #6B7280; line-height: 1.6; padding-left: 14px; }
+
+  /* Design keys */
+  .keys-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .key-card { flex: 1 1 calc(50% - 4px); min-width: 140px; border-radius: 10px; padding: 10px 12px; background: #F9FAFB; border: 1px solid #E5E7EB; }
+  .key-icon { font-size: 18px; margin-bottom: 2px; }
+  .key-title { font-size: 12px; font-weight: 700; color: #1F2937; }
+  .key-desc { font-size: 11px; color: #6B7280; }
+
+  /* Timeline */
+  .tl-row { display: flex; gap: 10px; margin-bottom: 6px; align-items: stretch; }
+  .tl-time { width: 48px; text-align: right; font-size: 12px; font-weight: 700; color: #6B7280; padding-top: 8px; flex-shrink: 0; }
+  .tl-line { width: 20px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; margin-top: 8px; flex-shrink: 0; }
+  .tl-stem { width: 2px; flex: 1; background: #E5E7EB; margin-top: 2px; }
+  .tl-card { flex: 1; border-radius: 10px; padding: 8px 12px; margin-bottom: 2px; border-left-width: 3px; border-left-style: solid; }
+  .tl-card-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+  .tl-block { font-size: 13px; font-weight: 700; color: #1F2937; }
+  .tl-dur { font-size: 11px; color: #6B7280; }
+  .tl-who { font-size: 11px; font-weight: 600; margin-left: auto; }
+  .tl-detail { font-size: 11px; color: #4B5563; line-height: 1.5; }
+
+  /* Messages */
+  .msg-card { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 12px 14px; background: #fff; border: 1px solid #E5E7EB; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 8px; }
+  .msg-badge { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+  .msg-text { font-size: 13px; color: #1F2937; line-height: 1.5; font-weight: 500; }
+  .qa-box { border-radius: 12px; padding: 14px; background: #FDF6EC; border: 1px solid #E8D5B7; margin-top: 20px; }
+  .qa-q { font-size: 12px; color: #78350F; margin-bottom: 8px; }
+  .qa-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qa-tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: #fff; border: 1px solid #D4A574; color: #78350F; font-weight: 600; }
+
+  /* Todos */
+  .todo-card { display: flex; align-items: center; gap: 10px; border-radius: 10px; padding: 10px 14px; background: #fff; border: 1px solid #E5E7EB; margin-bottom: 8px; }
+  .todo-icon { font-size: 20px; }
+  .todo-who { font-size: 13px; font-weight: 700; color: #1F2937; }
+  .todo-task { font-size: 12px; color: #6B7280; }
+  .risk-card { border-radius: 10px; padding: 10px 14px; background: #FEF2F2; border: 1px solid #FECACA; margin-bottom: 8px; }
+  .risk-title { font-size: 12px; font-weight: 700; color: #991B1B; margin-bottom: 2px; }
+  .risk-plan { font-size: 12px; color: #7F1D1D; }
+  .confirmed-box { border-radius: 10px; padding: 10px 14px; background: #F0FDF4; border: 1px solid #BBF7D0; margin-top: 20px; }
+  .confirmed-item { font-size: 12px; color: #166534; margin-bottom: 4px; }
+  .confirmed-item:last-child { margin-bottom: 0; }
+  .note-box { border-radius: 10px; padding: 10px 14px; background: #F3F4F6; border: 1px solid #E5E7EB; font-size: 12px; color: #6B7280; }
+
+  @media (max-width: 500px) {
+    .concept-grid, .roles-grid { grid-template-columns: 1fr; }
+    .header-title { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-date">2026年5月｜北九州大会</div>
+    <div class="header-title">第13分科会</div>
+    <div class="header-theme">園の魅力、大発見！</div>
+    <div class="header-sub">〜職員も保護者もファンになる園づくり〜</div>
+    <div class="header-badge">👥 管理職7 : 現場2 : その他1（計100名・実数85〜95名）</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('overview')">全体像</button>
+    <button class="tab-btn" onclick="showTab('schedule')">タイムライン</button>
+    <button class="tab-btn" onclick="showTab('messages')">核メッセージ</button>
+    <button class="tab-btn" onclick="showTab('todos')">宿題・リスク</button>
+  </div>
+
+  <!-- ========== 全体像 ========== -->
+  <div id="overview" class="tab-panel active">
+    <div class="concept-grid">
+      <div class="concept-card am">
+        <div class="concept-label">AM</div>
+        <div class="concept-title">インナーブランディング</div>
+        <div class="concept-item">自園の「光る魅力」を掘り起こす</div>
+        <div class="concept-item">園長の魅力 ≠ 現場・保護者の魅力</div>
+        <div class="concept-item">→ 見つけ方を持ち帰る</div>
+      </div>
+      <div class="concept-card pm">
+        <div class="concept-label">PM</div>
+        <div class="concept-title">アウターブランディング</div>
+        <div class="concept-item">誰に・どの媒体で・どう届けるか</div>
+        <div class="concept-item">写真・動画・AI活用の具体例</div>
+        <div class="concept-item">→ 明日から使えるノウハウ</div>
+      </div>
+    </div>
+    <div class="concept-core">🔗 両者をつなぐ軸＝「園長のマインド（芯）」</div>
+
+    <div class="sec-title">役割分担</div>
+    <div class="roles-grid">
+      <div class="role-card" style="border:2px solid #D9770622">
+        <div class="role-head">
+          <div class="role-dot" style="background:#D97706"></div>
+          <span class="role-name">帯田先生</span>
+          <span class="role-label" style="color:#D97706">AM主導</span>
+        </div>
+        <div class="role-task">インナーブランディング</div>
+        <div class="role-task">自園紹介・ワーク</div>
+        <div class="role-task">PMではSlido拾い</div>
+      </div>
+      <div class="role-card" style="border:2px solid #05966922">
+        <div class="role-head">
+          <div class="role-dot" style="background:#059669"></div>
+          <span class="role-name">山田先生</span>
+          <span class="role-label" style="color:#059669">PM主導</span>
+        </div>
+        <div class="role-task">発信ノウハウ・AI</div>
+        <div class="role-task">AMではSlido拾い</div>
+        <div class="role-task">AM→PMブリッジ</div>
+      </div>
+      <div class="role-card" style="border:2px solid #7C3AED22">
+        <div class="role-head">
+          <div class="role-dot" style="background:#7C3AED"></div>
+          <span class="role-name">富永先生</span>
+          <span class="role-label" style="color:#7C3AED">司会＋会場</span>
+        </div>
+        <div class="role-task">開会・Slidoチュートリアル</div>
+        <div class="role-task">マイク回し（随時）</div>
+        <div class="role-task">終了アナウンス</div>
+      </div>
+      <div class="role-card" style="border:2px solid #6B728022">
+        <div class="role-head">
+          <div class="role-dot" style="background:#6B7280"></div>
+          <span class="role-name">三村</span>
+          <span class="role-label" style="color:#6B7280">裏方設計</span>
+        </div>
+        <div class="role-task">Slido運営・仕込み質問</div>
+        <div class="role-task">チュートリアル用紙</div>
+        <div class="role-task">アンケート→資料配付</div>
+      </div>
+    </div>
+
+    <div class="sec-title">設計の肝</div>
+    <div class="keys-grid">
+      <div class="key-card"><div class="key-icon">📱</div><div class="key-title">Slido早期運用</div><div class="key-desc">講義中スマホOK・個別案件OK</div></div>
+      <div class="key-card"><div class="key-icon">👏</div><div class="key-title">ポジティブFB</div><div class="key-desc">講師2人の目線で視点を広げる</div></div>
+      <div class="key-card"><div class="key-icon">🎤</div><div class="key-title">マイク回し</div><div class="key-desc">富永先生が受け身層を能動化</div></div>
+      <div class="key-card"><div class="key-icon">💬</div><div class="key-title">フリーディスカッション</div><div class="key-desc">PM後半40分は対話で着地</div></div>
+      <div class="key-card"><div class="key-icon">🎭</div><div class="key-title">ライブ感</div><div class="key-desc">両講師が互いに振る・台本に縛られない</div></div>
+    </div>
+  </div>
+
+  <!-- ========== タイムライン ========== -->
+  <div id="schedule" class="tab-panel">
+    <div class="sec-title">タイムライン（10:00〜16:00）</div>
+
+    <div class="tl-row"><div class="tl-time">9:30</div><div class="tl-line"><div class="tl-dot" style="background:var(--brk-border);box-shadow:0 0 0 2px #9CA3AF33"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--brk);border-left-color:var(--brk-border);min-height:32px"><div class="tl-card-head"><span class="tl-block">受付</span></div><div class="tl-detail">Slido説明書を机上配布</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">10:00</div><div class="tl-line"><div class="tl-dot" style="background:var(--neu-border);box-shadow:0 0 0 2px #60A5FA33"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--neu);border-left-color:var(--neu-border)"><div class="tl-card-head"><span class="tl-block">開会</span><span class="tl-who" style="color:var(--neu-border)">富永（司会）</span></div><div class="tl-detail">趣旨説明・講師紹介・Slidoチュートリアル</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">10:05</div><div class="tl-line"><div class="tl-dot" style="background:var(--am-border);box-shadow:0 0 0 2px #D9770633"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--am);border-left-color:var(--am-border)"><div class="tl-card-head"><span class="tl-block">AM①</span><span class="tl-dur">55分</span><span class="tl-who" style="color:var(--am-border)">帯田 主導</span></div><div class="tl-detail">自己紹介 → Slido告知 → ライトワーク → 自園の良さ</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">10:55</div><div class="tl-line"><div class="tl-dot" style="background:var(--brk-border);box-shadow:0 0 0 2px #9CA3AF33"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--brk);border-left-color:var(--brk-border);min-height:32px"><div class="tl-card-head"><span class="tl-block">休憩</span><span class="tl-dur">10分</span></div><div class="tl-detail">Slido入力</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">11:05</div><div class="tl-line"><div class="tl-dot" style="background:var(--am-border);box-shadow:0 0 0 2px #D9770633"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--am);border-left-color:var(--am-border)"><div class="tl-card-head"><span class="tl-block">AM②+GW</span><span class="tl-dur">55分</span><span class="tl-who" style="color:var(--am-border)">帯田 / Slido:山田</span></div><div class="tl-detail">スライド＋対話 → ポジティブFB → マイク回し</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">12:00</div><div class="tl-line"><div class="tl-dot" style="background:var(--brk-border);box-shadow:0 0 0 2px #9CA3AF33"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--brk);border-left-color:var(--brk-border);min-height:32px"><div class="tl-card-head"><span class="tl-block">昼休憩</span></div><div class="tl-detail">Slido入力（PM用）</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">13:00</div><div class="tl-line"><div class="tl-dot" style="background:var(--pm-border);box-shadow:0 0 0 2px #05966933"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--pm);border-left-color:var(--pm-border)"><div class="tl-card-head"><span class="tl-block">PM①</span><span class="tl-dur">60分</span><span class="tl-who" style="color:var(--pm-border)">山田 主導</span></div><div class="tl-detail">情報発信とは → 発信例 → AI</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">14:00</div><div class="tl-line"><div class="tl-dot" style="background:var(--brk-border);box-shadow:0 0 0 2px #9CA3AF33"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--brk);border-left-color:var(--brk-border);min-height:32px"><div class="tl-card-head"><span class="tl-block">休憩</span><span class="tl-dur">10分</span></div><div class="tl-detail">Slido入力</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">14:10</div><div class="tl-line"><div class="tl-dot" style="background:var(--pm-border);box-shadow:0 0 0 2px #05966933"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--pm);border-left-color:var(--pm-border)"><div class="tl-card-head"><span class="tl-block">PM②</span><span class="tl-dur">60分</span><span class="tl-who" style="color:var(--pm-border)">山田 主導</span></div><div class="tl-detail">実践・ノウハウ → 評価・アンケート → 園長の芯</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">15:10</div><div class="tl-line"><div class="tl-dot" style="background:var(--brk-border);box-shadow:0 0 0 2px #9CA3AF33"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--brk);border-left-color:var(--brk-border);min-height:32px"><div class="tl-card-head"><span class="tl-block">休憩</span><span class="tl-dur">10分</span></div><div class="tl-detail">Slido入力</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">15:20</div><div class="tl-line"><div class="tl-dot" style="background:var(--fd-border);box-shadow:0 0 0 2px #DB277733"></div><div class="tl-stem"></div></div><div class="tl-card" style="background:var(--fd);border-left-color:var(--fd-border)"><div class="tl-card-head"><span class="tl-block">PM③</span><span class="tl-dur">40分</span><span class="tl-who" style="color:var(--fd-border)">両講師+富永</span></div><div class="tl-detail">フリーディスカッション＋Slido深掘り＋マイク</div></div></div>
+
+    <div class="tl-row"><div class="tl-time">16:00</div><div class="tl-line"><div class="tl-dot" style="background:var(--neu-border);box-shadow:0 0 0 2px #60A5FA33"></div></div><div class="tl-card" style="background:var(--neu);border-left-color:var(--neu-border)"><div class="tl-card-head"><span class="tl-block">終了</span><span class="tl-who" style="color:var(--neu-border)">富永</span></div><div class="tl-detail">アンケート → 資料DL案内</div></div></div>
+  </div>
+
+  <!-- ========== 核メッセージ ========== -->
+  <div id="messages" class="tab-panel">
+    <div class="sec-title">研修の核メッセージ（思考のフック）</div>
+
+    <div class="msg-card"><div class="msg-badge" style="background:hsl(20,45%,92%);color:hsl(20,55%,35%)">芯</div><div class="msg-text">園長のマインド（芯）が一番大事</div></div>
+    <div class="msg-card"><div class="msg-badge" style="background:hsl(70,45%,92%);color:hsl(70,55%,35%)">変換</div><div class="msg-text">当たり前の中に園の魅力が隠れている</div></div>
+    <div class="msg-card"><div class="msg-badge" style="background:hsl(120,45%,92%);color:hsl(120,55%,35%)">行動</div><div class="msg-text">順番を捨てる。できるところからやる</div></div>
+    <div class="msg-card"><div class="msg-badge" style="background:hsl(170,45%,92%);color:hsl(170,55%,35%)">対話</div><div class="msg-text">職員会議・園内研修で保育を語り合う</div></div>
+    <div class="msg-card"><div class="msg-badge" style="background:hsl(220,45%,92%);color:hsl(220,55%,35%)">信頼</div><div class="msg-text">有言実行のアンケート運用→信頼関係</div></div>
+    <div class="msg-card"><div class="msg-badge" style="background:hsl(270,45%,92%);color:hsl(270,55%,35%)">一貫</div><div class="msg-text">機嫌を一定に。面倒を押しつけない</div></div>
+
+    <div class="qa-box">
+      <div class="qa-q"><strong>Q.</strong> 「園を変えたいが先代が…」「どこから手をつければ…」</div>
+      <div class="qa-tags">
+        <span class="qa-tag">順番を捨てる</span>
+        <span class="qa-tag">できるところから</span>
+        <span class="qa-tag">園長の芯</span>
+        <span class="qa-tag">対話・ヒアリング</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 宿題・リスク ========== -->
+  <div id="todos" class="tab-panel">
+    <div class="sec-title">宿題（次回まで）</div>
+
+    <div class="todo-card"><span class="todo-icon">📊</span><div><div class="todo-who">帯田</div><div class="todo-task">AMスライドドラフト</div></div></div>
+    <div class="todo-card"><span class="todo-icon">📊</span><div><div class="todo-who">山田</div><div class="todo-task">PMスライド構成</div></div></div>
+    <div class="todo-card"><span class="todo-icon">🎤</span><div><div class="todo-who">富永</div><div class="todo-task">マイク回しタイミング共有</div></div></div>
+    <div class="todo-card"><span class="todo-icon">⚙️</span><div><div class="todo-who">三村</div><div class="todo-task">Slido設計・用紙・アンケートプログラム・仕込み質問</div></div></div>
+    <div class="note-box" style="margin-top:8px">📋 講義資料は当日配布→事後共有でOK（確認済）</div>
+
+    <div class="sec-title" style="margin-top:24px">リスクと代替プラン</div>
+    <div class="risk-card"><div class="risk-title">⚠ Slido不発</div><div class="risk-plan">→ 休憩＝入力時間＋仕込み質問＋マイク回し</div></div>
+    <div class="risk-card"><div class="risk-title">⚠ 時間超過</div><div class="risk-plan">→ Slido返答を無理せずPM③は死守</div></div>
+    <div class="risk-card"><div class="risk-title">⚠ Wi-Fi不安定</div><div class="risk-plan">→ 広報部ルーター稼働＋スマホ通信誘導</div></div>
+
+    <div class="confirmed-box">
+      <div class="confirmed-item">✅ 参加者層：管理職7：現場2：その他1（実数85〜95名）</div>
+      <div class="confirmed-item">✅ Wi-Fi：会場wifi有＋有線LAN借用＋広報部wifi持込</div>
+      <div class="confirmed-item">✅ 講義資料：当日配布→事後共有（春日→大沢 確認済）</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
